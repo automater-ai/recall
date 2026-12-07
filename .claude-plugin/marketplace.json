@@ -1,0 +1,18 @@
+{
+  "name": "automater-recall",
+  "description": "Recall: standalone, local-only search over your past AI coding sessions (Claude Code, OpenAI Codex, Gemini CLI, Grok CLI, Grok Bot).",
+  "owner": {
+    "name": "AUTOMATER.ai",
+    "email": "hello@automater.ai",
+    "url": "https://automater.ai/?src=recall-github"
+  },
+  "plugins": [
+    {
+      "name": "recall",
+      "source": "./plugins/recall",
+      "description": "Free, MIT-licensed, local-only SQLite FTS5 search index and MCP server for Claude Code, OpenAI Codex, Gemini CLI, Grok CLI, and Grok Bot transcripts.",
+      "category": "productivity",
+      "tags": ["recall", "mcp", "search", "memory", "fts5", "automater"]
+    }
+  ]
+}

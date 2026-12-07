@@ -1,0 +1,23 @@
+{
+  "name": "recall",
+  "displayName": "Automater Recall",
+  "version": "0.1.0",
+  "description": "Standalone, local-only MCP server and CLI for searching past Claude Code, OpenAI Codex, Gemini CLI, Grok CLI, and Grok Bot sessions.",
+  "author": {
+    "name": "AUTOMATER.ai",
+    "email": "hello@automater.ai",
+    "url": "https://automater.ai/?src=recall-github"
+  },
+  "homepage": "https://automater.ai/?src=recall-github",
+  "repository": "https://github.com/automater-ai/recall",
+  "keywords": ["recall", "mcp", "search", "memory", "sessions", "fts5"],
+  "license": "MIT",
+  "privacyPolicyUrl": "https://automater.ai/privacy/",
+  "mcpServers": {
+    "automater-recall": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@automater-ai/recall"]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "@automater-ai/recall",
+  "version": "0.1.0",
+  "description": "Standalone, local-only MCP server and CLI for searching past AI coding sessions (Claude Code, OpenAI Codex, Gemini CLI, Grok CLI, Grok Bot).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "automater-recall": "bin/automater-recall.js"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "plugins/",
+    ".claude-plugin/",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/automater-ai/recall.git"
+  },
+  "homepage": "https://automater.ai/?src=recall-npm",
+  "bugs": {
+    "url": "https://github.com/automater-ai/recall/issues"
+  },
+  "keywords": [
+    "mcp",
+    "recall",
+    "ai",
+    "claude-code",
+    "codex",
+    "gemini",
+    "grok",
+    "search",
+    "fts5",
+    "automater"
+  ],
+  "optionalDependencies": {
+    "@automater-ai/recall-win32-x64": "0.1.0",
+    "@automater-ai/recall-darwin-arm64": "0.1.0",
+    "@automater-ai/recall-darwin-x64": "0.1.0",
+    "@automater-ai/recall-linux-x64": "0.1.0",
+    "@automater-ai/recall-linux-arm64": "0.1.0"
+  }
+}
