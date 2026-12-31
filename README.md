@@ -68,4 +68,20 @@ Recall is completely free and independent forever under the MIT license.
 | --- | --- | --- |
 | **Automater™ Recall** (this repo) | MIT | Standalone MCP server + CLI for Core 5 local providers (`excerpt` & `full` read) |
 | **Automater™ Mini** | MPL-2.0 | Open-source desktop tray: push-to-talk dictation, agent speech, usage rings, Chats viewer & `Ctrl+K` Search Everything |
-| **Automater™ Lite** | Commercial | 70+ providers, semantic vector search, session digests & notes, multi-machine sync, remote control — [automater.ai](https://automater.ai/?src=recall-readme) |
+| **Automater™ Lite** | Commercial | 70+ providers, semantic vector search, session digests & notes, multi-machine sync, remote control — [automater.ai](https://automater.ai/?utm_source=github&utm_medium=referral&utm_campaign=recall-readme&utm_content=ecosystem-lite&src=github-recall-readme) |
+
+---
+
+## Who builds this
+
+Built by **Alien Lab**. Our own AI usage, live on the Automater leaderboard. Recall uploads nothing and links no network crates.
+
+<p align="center">
+  <a href="https://automater.ai/leaderboard/?utm_source=github&utm_medium=referral&utm_campaign=recall-readme&utm_content=leaderboard-badge&src=github-recall-readme">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://automater.ai/leaderboard/cards/alienlab.svg?format=insights&period=all_time&theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://automater.ai/leaderboard/cards/alienlab.svg?format=insights&period=all_time&theme=light">
+      <img src="https://automater.ai/leaderboard/cards/alienlab.svg?format=insights&period=all_time&theme=dark" alt="Alien Lab live AI usage insights card on the Automater leaderboard" width="560">
+    </picture>
+  </a>
+</p>
