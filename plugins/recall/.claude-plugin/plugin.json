@@ -12,12 +12,11 @@
   "repository": "https://github.com/automater-ai/recall",
   "keywords": ["recall", "mcp", "search", "memory", "sessions", "fts5"],
   "license": "MIT",
-  "privacyPolicyUrl": "https://automater.ai/privacy/",
   "mcpServers": {
     "automater-recall": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@automater-ai/recall"]
+      "command": "automater-recall",
+      "args": []
     }
   }
 }

@@ -11,6 +11,8 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const launcherPath = fs.realpathSync(fileURLToPath(import.meta.url));
+
 export const PLATFORM_PACKAGES = {
   'win32-x64': { pkg: '@automater-ai/recall-win32-x64', bin: 'automater-recall.exe' },
   'darwin-arm64': { pkg: '@automater-ai/recall-darwin-arm64', bin: 'automater-recall' },
@@ -24,7 +26,7 @@ export function resolveBinary({
   arch = process.arch,
   env = process.env,
   requireFn = createRequire(import.meta.url),
-  scriptDir = path.dirname(fileURLToPath(import.meta.url)),
+  scriptDir = path.dirname(launcherPath),
 } = {}) {
   const explicit = env.AUTOMATER_RECALL_BIN?.trim();
   if (explicit) {
@@ -60,7 +62,8 @@ export function resolveBinary({
   for (const dir of pathEnv.split(path.delimiter)) {
     if (!dir) continue;
     const candidate = path.join(dir, binName);
-    if (fs.existsSync(candidate)) return candidate;
+    // npm puts a symlink to this launcher on PATH. Skip it when looking for a native binary.
+    if (fs.existsSync(candidate) && fs.realpathSync(candidate) !== launcherPath) return candidate;
   }
 
   const supported = Object.keys(PLATFORM_PACKAGES).join(', ');
@@ -96,6 +99,6 @@ export function runLauncher(argv = process.argv.slice(2)) {
   });
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && fs.existsSync(process.argv[1]) && fs.realpathSync(process.argv[1]) === launcherPath) {
   runLauncher();
 }

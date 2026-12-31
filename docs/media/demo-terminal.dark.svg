@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 326" width="1200" height="326" role="img" aria-label="Example automater-recall CLI search output with secret redaction">
+  <rect width="1200" height="326" rx="16" fill="#090d16" stroke="#334155" stroke-width="1.5"/>
+  <!-- Window chrome -->
+  <rect width="1200" height="42" rx="16" fill="#111827"/>
+  <rect y="26" width="1200" height="16" fill="#111827"/>
+  <line x1="0" y1="42" x2="1200" y2="42" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="24" cy="21" r="6" fill="#ef4444"/>
+  <circle cx="44" cy="21" r="6" fill="#f59e0b"/>
+  <circle cx="64" cy="21" r="6" fill="#10b981"/>
+  <text x="600" y="26" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">automater-recall — local CLI example</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5">
+    <text x="36" y="84" fill="#38bdf8">$</text>
+    <text x="56" y="84" fill="#f8fafc">automater-recall search "ECONNREFUSED" --provider claude-code</text>
+
+    <rect x="36" y="106" width="1128" height="72" rx="10" fill="#111c34" stroke="#1e293b"/>
+    <text x="56" y="132" fill="#60a5fa" font-weight="700">1. [claude-code]</text>
+    <text x="218" y="132" fill="#e2e8f0">api-gateway · docker bridge port mismatch</text>
+    <text x="1140" y="132" text-anchor="end" fill="#64748b" font-size="12.5">id: ses_01j8x…</text>
+    <text x="56" y="160" fill="#94a3b8" font-size="13.5">"...hit ECONNREFUSED on localhost:5432 with postgres://app:[REDACTED:basic-auth-url]@db:5432..."</text>
+
+    <rect x="36" y="190" width="1128" height="72" rx="10" fill="#111c34" stroke="#1e293b"/>
+    <text x="56" y="216" fill="#60a5fa" font-weight="700">2. [claude-code]</text>
+    <text x="218" y="216" fill="#e2e8f0">payments-worker · redis retry backoff fix</text>
+    <text x="1140" y="216" text-anchor="end" fill="#64748b" font-size="12.5">id: ses_01j7k…</text>
+    <text x="56" y="244" fill="#94a3b8" font-size="13.5">"...ECONNREFUSED after restart; verified auth with token [REDACTED:jwt]..."</text>
+
+    <line x1="36" y1="280" x2="1164" y2="280" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="44" cy="301" r="4" fill="#34d399"/>
+    <text x="56" y="305" fill="#6ee7b7" font-size="12.5">Illustrative output · secrets masked before index.db persistence</text>
+    <text x="1164" y="305" text-anchor="end" fill="#64748b" font-size="12.5">SQLite FTS5 · 0 network calls</text>
+  </g>
+</svg>

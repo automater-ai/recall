@@ -1,10 +1,19 @@
 # SPDX-License-Identifier: MIT
 [workspace]
 members = [
+  "crates/automater-json",
+  "crates/automater-json-derive",
   "crates/automater-local-index",
   "crates/automater-recall-bin",
+  "crates/automater-sqlite",
+  "crates/automater-std",
 ]
 resolver = "2"
+
+[workspace.dependencies]
+automater-json = { path = "crates/automater-json" }
+automater-sqlite = { path = "crates/automater-sqlite" }
+automater-std = { path = "crates/automater-std" }
 
 [profile.release]
 lto = "thin"

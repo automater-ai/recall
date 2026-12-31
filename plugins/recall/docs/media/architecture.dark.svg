@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Recall local-only indexing and MCP architecture pipeline">
+  <defs>
+    <marker id="arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 8 5 L 1 9" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="320" rx="18" fill="#0d1322" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="48" y="46" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">HOW IT WORKS — 100% ON YOUR MACHINE</text>
+
+  <!-- Stage 1 -->
+  <g transform="translate(48,72)">
+    <rect width="236" height="196" rx="14" fill="#131c31" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="30" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">1 · READ-ONLY SOURCES</text>
+    <g transform="translate(20,46)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">
+      <rect x="0" y="0" width="196" height="24" rx="6" fill="#1e293b"/><text x="10" y="16">Claude Code</text>
+      <rect x="0" y="29" width="196" height="24" rx="6" fill="#1e293b"/><text x="10" y="45">OpenAI Codex</text>
+      <rect x="0" y="58" width="196" height="24" rx="6" fill="#1e293b"/><text x="10" y="74">Gemini CLI</text>
+      <rect x="0" y="87" width="196" height="24" rx="6" fill="#1e293b"/><text x="10" y="103">Grok CLI</text>
+      <rect x="0" y="116" width="196" height="24" rx="6" fill="#1e293b"/><text x="10" y="132">Grok Bot</text>
+    </g>
+  </g>
+
+  <line x1="292" y1="170" x2="328" y2="170" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-d)"/>
+
+  <!-- Stage 2 -->
+  <g transform="translate(338,72)">
+    <rect width="236" height="196" rx="14" fill="#131c31" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="30" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">2 · PARSE &amp; REDACT</text>
+    <text x="20" y="64" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="700">Clean before writing</text>
+    <text x="20" y="94" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13">&#8226; 16 secret masking rules</text>
+    <text x="20" y="118" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13">&#8226; Keys, tokens, JWTs, PEMs</text>
+    <text x="20" y="142" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13">&#8226; Drops thinking blocks</text>
+    <text x="20" y="166" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13">&#8226; Drops tool payloads</text>
+  </g>
+
+  <line x1="582" y1="170" x2="618" y2="170" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-d)"/>
+
+  <!-- Stage 3 -->
+  <g transform="translate(628,72)">
+    <rect width="236" height="196" rx="14" fill="#131c31" stroke="#334155" stroke-width="1.5"/>
+    <text x="20" y="30" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">3 · SQLITE FTS5 (WAL)</text>
+    <rect x="20" y="50" width="196" height="34" rx="8" fill="#0b1020" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <text x="118" y="71" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">~/.automater-recall/</text>
+    <text x="20" y="114" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13">&#8226; Incremental indexing</text>
+    <text x="20" y="138" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13">&#8226; BM25 + query relaxation</text>
+    <text x="20" y="162" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13">&#8226; Shared safely with Mini</text>
+  </g>
+
+  <line x1="872" y1="170" x2="908" y2="170" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-d)"/>
+
+  <!-- Stage 4 -->
+  <g transform="translate(918,72)">
+    <rect width="234" height="196" rx="14" fill="#131c31" stroke="#3b82f6" stroke-opacity="0.65" stroke-width="1.5"/>
+    <text x="20" y="30" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">4 · STDIO MCP &amp; CLI</text>
+    <g transform="translate(20,50)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">
+      <rect x="0" y="0" width="194" height="32" rx="7" fill="#172554"/><text x="12" y="20" fill="#bfdbfe">automater_recall_search</text>
+      <rect x="0" y="40" width="194" height="32" rx="7" fill="#172554"/><text x="12" y="60" fill="#bfdbfe">automater_recall_get</text>
+      <rect x="0" y="80" width="194" height="32" rx="7" fill="#172554"/><text x="12" y="100" fill="#bfdbfe">automater_status</text>
+    </g>
+  </g>
+
+  <text x="600" y="294" text-anchor="middle" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">No HTTP client · No cloud sync · No telemetry · No Node native-module builds</text>
+</svg>

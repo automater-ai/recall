@@ -58,6 +58,37 @@ test('launcher invokes real native binary when AUTOMATER_RECALL_BIN is provided'
   assert.match(out.trim(), /^automater-recall \d+\.\d+\.\d+$/);
 });
 
+test('npm bin symlink launches the binary and cannot become its own PATH fallback', {
+  skip: process.platform === 'win32',
+}, (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'recall-npm-link-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const link = path.join(dir, 'automater-recall');
+  fs.symlinkSync(BIN_SCRIPT, link);
+
+  const version = execFileSync(process.execPath, [link, '--version'], {
+    encoding: 'utf8',
+    env: { ...process.env, AUTOMATER_RECALL_BIN: process.execPath },
+  });
+  assert.equal(version.trim(), process.version);
+  assert.throws(() => resolveBinary({
+    env: { PATH: dir },
+    scriptDir: os.tmpdir(),
+    platform: 'linux',
+    arch: 'riscv64',
+  }), /No prebuilt automater-recall binary/);
+});
+
+test('the source plugin starts the installed CLI without an npm download', () => {
+  const manifest = path.join(PKG_ROOT, 'plugins', 'recall', '.claude-plugin', 'plugin.json');
+  const plugin = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+  assert.deepEqual(plugin.mcpServers['automater-recall'], {
+    type: 'stdio',
+    command: 'automater-recall',
+    args: [],
+  });
+});
+
 test('standalone recall skill stays byte-identical to the ai-plugin marketplace recall skill', (t) => {
   const pkgSkill = path.join(PKG_ROOT, 'skills', 'recall', 'SKILL.md');
   const marketplaceSkill = path.resolve(
